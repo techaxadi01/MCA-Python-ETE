@@ -144,7 +144,7 @@ with t2:
                 exp = [0.2 if k == "Excellent" else 0 for k in cats.index]
                 lbl = [f"{k}: {v / cats.sum() * 100:.1f}%" for k, v in cats.items()]
                 ax.pie(cats.values, colors=cols, explode=exp, startangle=140)
-                ax.legend(lbl, loc="center left", bbox_to_anchor=(0.9, 0.5))
+                ax.legend(lbl, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=len(lbl))
                 ax.set_title("Performance Category Distribution")
                 st.pyplot(fig)
                 plt.close(fig)
