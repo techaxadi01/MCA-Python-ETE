@@ -139,7 +139,8 @@ with t2:
             with st.container(border=True):
                 fig, ax = plt.subplots(figsize=(6, 4))
                 cats = flt["Performance_Category"].value_counts()
-                cmap = {"Needs Improvement": "tomato", "Good": "lightgreen", "Excellent": "gold"}
+                cats = cats.reindex([k for k in ["Needs Improvement", "Good", "Excellent"] if k in cats.index])
+                cmap = {"Good": "lightgreen", "Needs Improvement": "tomato", "Excellent": "gold"}
                 cols = [cmap[k] for k in cats.index]
                 exp = [0.2 if k == "Excellent" else 0 for k in cats.index]
                 lbl = [f"{k}: {v / cats.sum() * 100:.1f}%" for k, v in cats.items()]
