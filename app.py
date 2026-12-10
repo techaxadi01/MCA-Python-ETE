@@ -128,10 +128,11 @@ with t2:
                 fig, ax = plt.subplots(figsize=(6, 4))
                 gen = flt.groupby("Gender")["Exam_Score"].mean()
                 ax.bar(gen.index, gen.values, color=["teal", "coral"])
-                ax.set_title("Average Exam Score by Gender")
-                ax.set_xlabel("Gender")
-                ax.set_ylabel("Average Exam Score")
+                ax.set_title("Average Exam Score by Gender", fontsize=14, fontweight="bold")
+                ax.set_xlabel("Gender", fontsize=12)
+                ax.set_ylabel("Average Exam Score", fontsize=12)
                 ax.grid(axis="y", alpha=0.3)
+                fig.tight_layout()
                 st.pyplot(fig)
                 plt.close(fig)
 
@@ -145,8 +146,9 @@ with t2:
                 exp = [0.2 if k == "Excellent" else 0 for k in cats.index]
                 lbl = [f"{k}: {v / cats.sum() * 100:.1f}%" for k, v in cats.items()]
                 ax.pie(cats.values, colors=cols, explode=exp, startangle=140)
-                ax.legend(lbl, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=len(lbl))
-                ax.set_title("Performance Category Distribution")
+                ax.legend(lbl, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=len(lbl), fontsize=12)
+                ax.set_title("Performance Category Distribution", fontsize=14, fontweight="bold")
+                fig.tight_layout()
                 st.pyplot(fig)
                 plt.close(fig)
 
@@ -155,10 +157,11 @@ with t2:
             with st.container(border=True):
                 fig, ax = plt.subplots(figsize=(6, 4))
                 ax.hist(flt["Exam_Score"], bins=15, color="mediumpurple", edgecolor="black")
-                ax.set_title("Distribution of Exam Scores")
-                ax.set_xlabel("Exam Score")
-                ax.set_ylabel("Count")
+                ax.set_title("Distribution of Exam Scores", fontsize=14, fontweight="bold")
+                ax.set_xlabel("Exam Score", fontsize=12)
+                ax.set_ylabel("Count", fontsize=12)
                 ax.grid(axis="y", alpha=0.3)
+                fig.tight_layout()
                 st.pyplot(fig)
                 plt.close(fig)
 
@@ -166,10 +169,11 @@ with t2:
             with st.container(border=True):
                 fig, ax = plt.subplots(figsize=(6, 4))
                 ax.scatter(flt["Hours_Studied"], flt["Exam_Score"], color="darkorange", alpha=0.6)
-                ax.set_title("Hours Studied vs Exam Score")
-                ax.set_xlabel("Hours Studied")
-                ax.set_ylabel("Exam Score")
+                ax.set_title("Hours Studied vs Exam Score", fontsize=14, fontweight="bold")
+                ax.set_xlabel("Hours Studied", fontsize=12)
+                ax.set_ylabel("Exam Score", fontsize=12)
                 ax.grid(alpha=0.3)
+                fig.tight_layout()
                 st.pyplot(fig)
                 plt.close(fig)
 
